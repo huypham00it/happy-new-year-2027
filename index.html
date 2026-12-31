@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Chúc mừng năm mới 2027</title>
-<meta name="claude:search" content="A full-screen 3D New Year 2027 fireworks show in Vietnamese. It counts down to local midnight, spells the last 60 seconds in fireworks, then starts by itself: rockets over a night lake with limestone mountains and floating lanterns, with sound, New Year wishes spelled out in fireworks, and a finale where they write a name across the sky. Tap anywhere to launch your own. Also known as: pháo hoa giao thừa, happy new year greeting page, WebGL fireworks.">
+<meta name="claude:search" content="A full-screen 3D New Year 2027 fireworks show in Vietnamese. It counts down to midnight Taiwan time, spells the last 60 seconds in fireworks, then starts by itself: rockets over a night lake with limestone mountains and floating lanterns, with sound, New Year wishes spelled out in fireworks, and a finale where they write a name across the sky. Tap anywhere to launch your own. Also known as: pháo hoa giao thừa, happy new year greeting page, WebGL fireworks.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Dancing+Script:wght@700&display=swap">
 <style>
@@ -402,16 +402,16 @@ function loop(n){
   step(dt);render(dt);
   if(raw<.5){slow+=raw;if(++cnt==50){if(slow/50>.027&&dpr>.75){dpr=Math.max(.75,dpr*.82);size()}slow=cnt=0}}   // keep it smooth on weaker devices
 }
-/* Countdown to local midnight. The last 60 seconds are written in fireworks, then the show starts by itself.
+/* Countdown to midnight in Taiwan (UTC+8), the same instant for every viewer. The last 60 seconds are written in fireworks, then the show starts by itself.
    Opened after midnight, it starts at once. Add #xem-thu to the address to rehearse from 65 seconds. */
-const trial=location.hash=='#xem-thu',NY=trial?Date.now()+65000:new Date(2027,0,1).getTime();
+const trial=location.hash=='#xem-thu',NY=trial?Date.now()+65000:Date.parse('2027-01-01T00:00:00+08:00');
 let ready=false,begun=false,shown=0;
 const p2=n=>String(n).padStart(2,'0');
 function tick(){
   if(!ready||begun)return;
   const s=Math.ceil((NY-Date.now())/1000);
   if(s<=0){begun=true;start(shown>0);return}
-  if(s>60){const d=Math.floor(s/86400),t=`Còn ${d?d+' ngày ':''}${p2(Math.floor(s/3600)%24)}:${p2(Math.floor(s/60)%60)}:${p2(s%60)} nữa là sang năm 2027`;if($('cd').textContent!=t)$('cd').textContent=t;return}
+  if(s>60){const d=Math.floor(s/86400),t=`Còn ${d?d+' ngày ':''}${p2(Math.floor(s/3600)%24)}:${p2(Math.floor(s/60)%60)}:${p2(s%60)} nữa là sang năm 2027 (giờ Đài Loan)`;if($('cd').textContent!=t)$('cd').textContent=t;return}
   if(s==shown||document.hidden)return;
   if(!shown){$('intro').classList.add('off');ambient=0;lowTop=24;nextB=clock;dGoal=126}
   shown=s;around=s>30?.7:s>10?.5:.32;digit(s,s<=10);
