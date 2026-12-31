@@ -4,8 +4,9 @@ Màn pháo hoa 3D trên mặt hồ đêm giao thừa, chạy ngay trong trình d
 
 **Xem trực tiếp:** https://huypham00it.github.io/happy-new-year-2027/
 
-- Bật loa rồi bấm **Bắn pháo hoa**. Chạm vào bầu trời để bắn thêm.
-- Mở sẵn trang trước giao thừa: màn diễn tự bắt đầu để số 2027 nổ đúng 0 giờ theo giờ máy.
+- Mở sẵn trang trước giao thừa: còn 60 giây, pháo hoa tự đếm từ 60 về 1 rồi màn diễn tự bắt đầu, không cần bấm nút.
+- Chạm vào màn hình một lần để bật tiếng. Chạm vào bầu trời để bắn thêm.
+- Xem thử bất cứ lúc nào: thêm `#xem-thu` vào cuối địa chỉ.
 
 ## Tùy chỉnh
 
